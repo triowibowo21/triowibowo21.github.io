@@ -1,0 +1,41 @@
+---
+import { skills } from '../data/skills';
+---
+
+<dl>
+  {skills.map(({ group, items }) => (
+    <div>
+      <dt>{group}</dt>
+      <dd>{items.map((item) => <span>{item}</span>)}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-3) var(--space-4);
+    margin: 0;
+  }
+
+  dt {
+    margin-bottom: 0.75rem;
+    font-weight: 800;
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  span {
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+</style>

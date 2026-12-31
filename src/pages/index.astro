@@ -1,8 +1,33 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Contact from '../components/Contact.astro';
+import Credentials from '../components/Credentials.astro';
 import Hero from '../components/Hero.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import Section from '../components/Section.astro';
+import SkillList from '../components/SkillList.astro';
+import Timeline from '../components/Timeline.astro';
+import { experience } from '../data/experience';
+
+const featured = (await getCollection('projects', ({ data }) => data.featured))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout>
   <Hero />
+  <Section title="Selected projects" link={{ label: 'See all projects', href: '/projects/' }}>
+    <ProjectGrid projects={featured} />
+  </Section>
+  <Section title="Experience" link={{ label: 'See full experience', href: '/experience/' }} tinted>
+    <Timeline jobs={experience.slice(0, 2)} />
+  </Section>
+  <Section title="Skills">
+    <SkillList />
+  </Section>
+  <Section title="Certifications and education" tinted>
+    <Credentials />
+  </Section>
+  <Contact />
 </BaseLayout>

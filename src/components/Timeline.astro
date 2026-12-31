@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import type { Job } from '../data/experience';
+
+interface Props {
+  jobs: Job[];
+  detailed?: boolean;
+}
+
+const { jobs, detailed = false } = Astro.props;
+---
+
+<ol>
+  {jobs.map((job) => (
+    <li>
+      <div>
+        <Image class="logo" src={job.logo} alt="" height={128} />
+        <h3>{job.company}</h3>
+        <p>{job.role}</p>
+        <p class="period">{job.period}</p>
+      </div>
+      <ul>
+        {(detailed ? job.details : job.highlights).map((point) => <li>{point}</li>)}
+      </ul>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol > li {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-2) var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    ol > li {
+      grid-template-columns: 1fr 2.2fr;
+    }
+  }
+
+  /* White tile keeps dark logos readable in dark mode. */
+  .logo {
+    display: block;
+    width: auto;
+    height: 4.5rem;
+    margin-bottom: var(--space-2);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    background: #ffffff;
+  }
+
+  h3 {
+    margin-bottom: 0.35rem;
+    font-size: var(--text-lg);
+  }
+
+  .period {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  ul {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    margin: 0;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  ul li::marker {
+    color: var(--color-accent);
+  }
+</style>
