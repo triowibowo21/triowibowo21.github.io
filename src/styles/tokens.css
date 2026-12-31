@@ -11,7 +11,7 @@
   --color-accent: light-dark(#1d3fe0, #8fa5ff);
   --color-on-accent: light-dark(#ffffff, #0f1115);
   --color-accent-strong: light-dark(#142a9c, #b9c6ff);
-  --color-header: light-dark(#dbe3fd, #2c313d);
+  --color-header: light-dark(#ffffff, #0f1115);
   --color-band: light-dark(#14235f, #1b2550);
   --color-highlight: light-dark(rgb(29 63 224 / 10%), rgb(143 165 255 / 16%));
   --color-shadow: light-dark(rgb(20 22 26 / 16%), rgb(0 0 0 / 60%));

@@ -16,6 +16,7 @@ const isCurrent = (href: string) =>
 
 <style>
   header {
+    border-bottom: 1px solid var(--color-border);
     background: var(--color-header);
   }
 
@@ -46,7 +47,7 @@ const isCurrent = (href: string) =>
   }
 
   a[aria-current] {
-    background: var(--color-bg);
+    background: var(--color-highlight);
     color: var(--color-accent);
   }
 
