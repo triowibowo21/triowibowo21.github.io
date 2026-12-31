@@ -1,0 +1,9 @@
+<div class="grid"><slot /></div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-4) var(--space-3);
+  }
+</style>

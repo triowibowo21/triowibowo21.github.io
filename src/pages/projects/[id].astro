@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
+import PageIntro from '../../components/PageIntro.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -10,60 +11,55 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, finding, date, tools, cover, links } = project.data;
+const { title, finding, date, tools, cover, dashboard, links } = project.data;
 const { Content } = await render(project);
 const published = date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <BaseLayout title={title} description={finding}>
-  <article class="container">
-    <a class="back" href="/projects/">All projects</a>
-    <h1>{title}</h1>
-    <p class="finding">{finding}</p>
+  <PageIntro title={title} back={{ label: 'Back to projects', href: '/projects/' }}>
+    <p>{finding}</p>
     <p class="meta">{published} · {tools.join(', ')}</p>
-    <Image src={cover} alt="" widths={[600, 1200]} sizes="(max-width: 800px) 100vw, 768px" />
-    <div class="body"><Content /></div>
-    <div class="links">
-      {links.map(({ label, href }) => <Button href={href} variant="secondary" newTab>{label}</Button>)}
-    </div>
-  </article>
+  </PageIntro>
+  <div class="container page-body">
+    <article>
+      <Image src={cover} alt="" widths={[600, 1200]} sizes="(max-width: 800px) 100vw, 768px" />
+      <div class="body"><Content /></div>
+      <div class="links">
+        {dashboard && <Button href={`/visualizations/${project.id}/`}>Open dashboard</Button>}
+        {links.map(({ label, href }) => <Button href={href} variant="secondary" newTab>{label}</Button>)}
+      </div>
+    </article>
+  </div>
 </BaseLayout>
 
 <style>
-  article {
-    display: grid;
-    gap: var(--space-2);
-    max-width: 48rem;
-    padding-block: var(--space-4) var(--space-6);
-  }
-
-  .back {
-    justify-self: start;
-    padding-block: 0.5rem;
-    color: var(--color-accent);
-    font-weight: 700;
-  }
-
-  h1 {
-    font-size: var(--text-xl);
-    font-weight: 800;
-  }
-
-  .finding {
-    font-size: var(--text-lg);
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
   .meta {
-    color: var(--color-muted);
+    margin-top: var(--space-1);
     font-size: var(--text-sm);
   }
 
-  img {
-    width: 100%;
+  article {
+    overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+    background: var(--color-bg);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+  }
+
+  .body,
+  .links {
+    padding: var(--space-3);
+  }
+
+  .body {
+    max-width: 50rem;
   }
 
   .body :global(* + *) {
@@ -78,6 +74,6 @@ const published = date.toLocaleDateString('en-GB', { month: 'long', year: 'numer
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-    margin-top: var(--space-2);
+    padding-top: 0;
   }
 </style>

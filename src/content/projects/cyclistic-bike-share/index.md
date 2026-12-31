@@ -4,11 +4,17 @@ finding: Members take 62% of trips. Casual riders ride longer, mostly at weekend
 category: Data Analysis
 date: 2023-10-29
 tools: [R, Tableau, Jupyter Notebook, Google Sheets]
-cover: ../../assets/projects/cyclistic-bike-share.png
+cover: ./cover.png
 featured: true
+dashboard:
+  tool: Tableau
+  cover: ./dashboard.png
+  link: https://public.tableau.com/app/profile/trio.wibowo/viz/CylisticBikeShareTrips/cylisticbikesharetrips
+  embed:
+    src: https://public.tableau.com/views/CylisticBikeShareTrips/cylisticbikesharetrips?:showVizHome=no&:embed=y&:device=desktop
+    width: 1683
+    height: 1757
 links:
-  - label: Dashboard on Tableau
-    href: https://public.tableau.com/app/profile/trio.wibowo/viz/CylisticBikeShareTrips/cylisticbikesharetrips
   - label: Read on Medium
     href: https://triowibowo21.medium.com/cyclistic-bike-share-trips-c6e3e208ff1e
   - label: Code on GitHub

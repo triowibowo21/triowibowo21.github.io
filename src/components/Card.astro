@@ -1,0 +1,76 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  href: string;
+  cover: ImageMetadata;
+  title: string;
+  text: string;
+  meta: string;
+  /** Side of the cover that stays visible when it is cropped. */
+  coverPosition?: 'left' | 'center';
+}
+
+const { href, cover, title, text, meta, coverPosition = 'center' } = Astro.props;
+---
+
+<a href={href}>
+  <Image src={cover} alt="" widths={[400, 800]} sizes="(max-width: 700px) 100vw, 360px" style={`object-position: ${coverPosition}`} />
+  <div class="text">
+    <h3>{title}</h3>
+    <p>{text}</p>
+    <p class="meta">{meta}</p>
+  </div>
+</a>
+
+<style>
+  a {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  a:hover,
+  a:focus-visible {
+    transform: scale(1.03);
+    box-shadow: 0 0.75rem 2rem var(--color-shadow);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .text {
+    display: grid;
+    gap: 0.75rem;
+    padding: var(--space-3);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  .meta {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      transform: none;
+    }
+  }
+</style>

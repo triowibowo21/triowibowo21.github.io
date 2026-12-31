@@ -5,13 +5,16 @@ export const site = {
   description:
     'I turn raw data into reliable models, clear dashboards and decisions that teams can act on.',
   availableForWork: true,
+  /** Part of src/images/profile.jpg that stays visible: 'left top', 'center', 'right top'... */
+  photoPosition: 'left top',
   resume: '/resume/trio_wibowo_resume.pdf',
 };
 
 export const navigation = [
+  { label: 'Home', href: '/' },
   { label: 'Projects', href: '/projects/' },
+  { label: 'Visualizations', href: '/visualizations/' },
   { label: 'Experience', href: '/experience/' },
-  { label: 'Certifications', href: '/certifications/' },
 ];
 
 export const socials = [

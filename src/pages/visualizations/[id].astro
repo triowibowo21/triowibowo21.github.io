@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import DashboardEmbed from '../../components/DashboardEmbed.astro';
+import PageIntro from '../../components/PageIntro.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => data.dashboard);
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, finding } = project.data;
+const dashboard = project.data.dashboard!;
+---
+
+<BaseLayout title={`${title} dashboard`} description={finding}>
+  <PageIntro title={title} back={{ label: 'Back to visualizations', href: '/visualizations/' }}>
+    {finding}
+  </PageIntro>
+  <div class="page-body frame">
+    {dashboard.embed ? (
+      <DashboardEmbed {...dashboard.embed} title={`${title} dashboard in ${dashboard.tool}`} />
+    ) : (
+      <a href={dashboard.link} target="_blank" rel="noopener">
+        <Image src={dashboard.cover} alt={`Open the ${title} dashboard in ${dashboard.tool}`} widths={[800, 1600]} sizes="90vw" />
+      </a>
+    )}
+    <div class="actions">
+      <Button href={dashboard.link} newTab>Open in {dashboard.tool}</Button>
+      <Button href={`/projects/${project.id}/`} variant="secondary">About this project</Button>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Wider than other pages, because dashboards need the room. */
+  .frame {
+    width: min(100% - 2.5rem, 100rem);
+    margin-inline: auto;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+</style>

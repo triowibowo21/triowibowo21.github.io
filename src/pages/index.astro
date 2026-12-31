@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Contact from '../components/Contact.astro';
 import Credentials from '../components/Credentials.astro';
 import Hero from '../components/Hero.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
+import ProjectCards from '../components/ProjectCards.astro';
 import Section from '../components/Section.astro';
 import SkillList from '../components/SkillList.astro';
 import Timeline from '../components/Timeline.astro';
@@ -17,16 +17,16 @@ const featured = (await getCollection('projects', ({ data }) => data.featured))
 
 <BaseLayout>
   <Hero />
-  <Section title="Selected projects" link={{ label: 'See all projects', href: '/projects/' }}>
-    <ProjectGrid projects={featured} />
+  <Section title="Selected projects" link={{ label: 'See all projects', href: '/projects/' }} tinted>
+    <ProjectCards projects={featured} />
   </Section>
-  <Section title="Experience" link={{ label: 'See full experience', href: '/experience/' }} tinted>
+  <Section title="Experience" link={{ label: 'See full experience', href: '/experience/' }}>
     <Timeline jobs={experience.slice(0, 2)} />
   </Section>
-  <Section title="Skills">
+  <Section title="Skills" tinted>
     <SkillList />
   </Section>
-  <Section title="Certifications and education" tinted>
+  <Section title="Certifications and education" id="certifications">
     <Credentials />
   </Section>
   <Contact />

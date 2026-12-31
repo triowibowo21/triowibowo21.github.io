@@ -1,8 +1,8 @@
-import binar from '../assets/logos/binar.png';
-import digitalent from '../assets/logos/digitalent.png';
-import google from '../assets/logos/google.png';
-import ipb from '../assets/logos/ipb.png';
-import iykra from '../assets/logos/iykra.png';
+import binar from '../images/logo-binar.png';
+import digitalent from '../images/logo-digitalent.png';
+import google from '../images/logo-google.png';
+import ipb from '../images/logo-ipb.png';
+import iykra from '../images/logo-iykra.png';
 
 // Newest first.
 export const certifications = [

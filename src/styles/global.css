@@ -17,6 +17,15 @@ body {
   font: var(--text-md) / 1.6 var(--font-sans);
 }
 
+/* Every page except Home: grey ground, so white boxes stand out. */
+.inner {
+  background: var(--color-surface);
+}
+
+.page-body {
+  padding-block: var(--space-4) var(--space-5);
+}
+
 main {
   flex: 1;
 }

@@ -5,8 +5,8 @@ export default defineConfig({
   // Addresses of the previous site, so links shared earlier keep working.
   redirects: {
     '/project': '/projects/',
-    '/visualization': '/projects/',
-    '/certification': '/certifications/',
+    '/visualization': '/visualizations/',
+    '/certification': '/#certifications',
   },
   devToolbar: { enabled: false },
 });

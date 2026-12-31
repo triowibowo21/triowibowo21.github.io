@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Card from './Card.astro';
+import CardGrid from './CardGrid.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<CardGrid>
+  {projects.map(({ id, data }) => (
+    <Card
+      href={`/projects/${id}/`}
+      cover={data.cover}
+      coverPosition={data.category === 'Dashboard' ? 'left' : 'center'}
+      title={data.title}
+      text={data.finding}
+      meta={`${data.category} · ${data.tools.slice(0, 2).join(', ')}`}
+    />
+  ))}
+</CardGrid>

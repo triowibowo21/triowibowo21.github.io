@@ -4,11 +4,13 @@ finding: 6.4M cases by September 2022, with 6.2M recoveries and the most cases o
 category: Dashboard
 date: 2022-09-14
 tools: [Looker Studio, Google Sheets]
-cover: ../../assets/projects/covid-19-indonesia.png
+cover: ./cover.png
 featured: true
+dashboard:
+  tool: Looker Studio
+  cover: ./cover.png
+  link: https://lookerstudio.google.com/reporting/a547c5ee-4146-425e-878c-2e8a5a30440d
 links:
-  - label: Dashboard on Looker Studio
-    href: https://lookerstudio.google.com/reporting/a547c5ee-4146-425e-878c-2e8a5a30440d
   - label: Dataset
     href: https://docs.google.com/spreadsheets/d/1c1pXU2DKXR-VmAB5MVIi3lMSx4jIJKvDkwFQR9mxRM0/edit?gid=700201425#gid=700201425
 ---

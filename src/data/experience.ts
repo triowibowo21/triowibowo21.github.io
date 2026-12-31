@@ -1,10 +1,10 @@
 import type { ImageMetadata } from 'astro';
-import bukalapak from '../assets/logos/bukalapak.png';
-import kargo from '../assets/logos/kargo.png';
+import bukalapak from '../images/logo-bukalapak.png';
+import kargo from '../images/logo-kargo.png';
 
 export interface Job {
   company: string;
-  logo: ImageMetadata;
+  logo?: ImageMetadata;
   role: string;
   period: string;
   /** Short points shown on the home page. */
@@ -13,7 +13,7 @@ export interface Job {
   details: string[];
 }
 
-// Newest first. The home page shows the first two.
+// Newest first: add a new job at the top. The home page shows the first two.
 export const experience: Job[] = [
   {
     company: 'Kargo Technologies',

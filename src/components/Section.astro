@@ -3,18 +3,19 @@ import Button from './Button.astro';
 
 interface Props {
   title: string;
+  id?: string;
   link?: { label: string; href: string };
   tinted?: boolean;
 }
 
-const { title, link, tinted = false } = Astro.props;
+const { title, id, link, tinted = false } = Astro.props;
 ---
 
-<section class:list={{ tinted }}>
+<section id={id} class:list={{ tinted }}>
   <div class="container">
     <h2>{title}</h2>
     <slot />
-    {link && <p class="more"><Button href={link.href}>{link.label} →</Button></p>}
+    {link && <p class="more"><Button href={link.href}>{link.label}</Button></p>}
   </div>
 </section>
 

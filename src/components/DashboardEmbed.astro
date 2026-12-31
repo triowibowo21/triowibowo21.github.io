@@ -1,0 +1,57 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  /** Original size of the dashboard, in pixels. */
+  width: number;
+  height: number;
+}
+
+const { src, title, width, height } = Astro.props;
+---
+
+<div class="viewport" data-width={width} data-height={height}>
+  <div class="canvas">
+    <iframe src={src} title={title} width={width} height={height} allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+  // Shrinks a fixed-size dashboard to the page. Below 45% it would be
+  // unreadable, so small screens scroll sideways instead.
+  const smallest = 0.45;
+
+  for (const viewport of document.querySelectorAll<HTMLElement>('.viewport')) {
+    const canvas = viewport.querySelector<HTMLElement>('.canvas')!;
+    const frame = viewport.querySelector('iframe')!;
+    const width = Number(viewport.dataset.width);
+    const height = Number(viewport.dataset.height);
+
+    new ResizeObserver(() => {
+      const scale = Math.max(smallest, Math.min(1, viewport.clientWidth / width));
+      frame.style.transform = `scale(${scale})`;
+      canvas.style.width = `${width * scale}px`;
+      canvas.style.height = `${height * scale}px`;
+    }).observe(viewport);
+  }
+</script>
+
+<style>
+  .viewport {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #ffffff;
+  }
+
+  .canvas {
+    overflow: hidden;
+    margin-inline: auto;
+  }
+
+  iframe {
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+  }
+</style>

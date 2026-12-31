@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import PageIntro from '../../components/PageIntro.astro';
+
+const projects = (await getCollection('projects', ({ data }) => data.dashboard)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Visualizations">
+  <PageIntro title="Visualizations">Dashboards in Tableau and Looker Studio, newest first.</PageIntro>
+  <div class="container page-body">
+    <CardGrid>
+      {projects.map(({ id, data }) => (
+        <Card
+          href={`/visualizations/${id}/`}
+          cover={data.dashboard!.cover}
+          title={data.title}
+          text={data.finding}
+          coverPosition="left"
+          meta={data.dashboard!.tool}
+        />
+      ))}
+    </CardGrid>
+  </div>
+</BaseLayout>

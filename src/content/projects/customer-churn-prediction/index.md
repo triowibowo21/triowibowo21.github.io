@@ -4,7 +4,7 @@ finding: 42% of customers on the international plan left, compared with 14% over
 category: Machine Learning
 date: 2024-06-30
 tools: [Python, Jupyter Notebook, Google Sheets]
-cover: ../../assets/projects/customer-churn.jpg
+cover: ./cover.jpg
 featured: true
 links:
   - label: Read on Medium
