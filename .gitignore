@@ -72,3 +72,5 @@ target/
 *.tar.xz
 *.tar.zst
 ```
+# Astro
+.astro/
