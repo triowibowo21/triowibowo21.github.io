@@ -15,8 +15,9 @@ export const site = {
 export const navigation = [
   { label: 'Home', href: '/' },
   { label: 'Projects', href: '/projects/' },
-  { label: 'Visualizations', href: '/visualizations/' },
+  { label: 'Dashboards', href: '/visualizations/' },
   { label: 'Experience', href: '/experience/' },
+  { label: 'Resume', href: '/resume/' },
 ];
 
 export const socials = [
