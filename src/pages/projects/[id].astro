@@ -17,7 +17,7 @@ const published = date.toLocaleDateString('en-GB', { month: 'long', year: 'numer
 ---
 
 <BaseLayout title={title} description={finding}>
-  <PageIntro title={title} actions={[{ label: 'All projects', href: '/projects/' }]}>
+  <PageIntro title={title}>
     <p>{finding}</p>
     <p class="meta">{published} · {tools.join(', ')}</p>
   </PageIntro>

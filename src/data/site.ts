@@ -1,7 +1,9 @@
 // Identity, navigation and links used across the whole site.
 export const site = {
   name: 'Trio Wibowo',
-  role: 'Data Analyst with Analytics Engineering experience',
+  role: 'Data Analyst',
+  /** Areas of work, shown below the role. Four at most reads best. */
+  focus: ['Analytics Engineering', 'Dashboards', 'Machine Learning'],
   description:
     'I turn raw data into reliable models, clear dashboards and decisions that teams can act on.',
   availableForWork: true,
@@ -13,8 +15,9 @@ export const site = {
 export const navigation = [
   { label: 'Home', href: '/' },
   { label: 'Projects', href: '/projects/' },
-  { label: 'Visualizations', href: '/visualizations/' },
+  { label: 'Dashboards', href: '/visualizations/' },
   { label: 'Experience', href: '/experience/' },
+  { label: 'Resume', href: '/resume/' },
 ];
 
 export const socials = [

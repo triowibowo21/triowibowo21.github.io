@@ -14,7 +14,7 @@ const projects = defineCollection({
       tools: z.array(z.string()),
       cover: image(),
       featured: z.boolean().default(false),
-      // Fill this in to list the project on the Visualizations page.
+      // Fill this in to list the project on the Dashboards page.
       dashboard: z
         .object({
           tool: z.string(),

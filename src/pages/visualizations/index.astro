@@ -10,8 +10,8 @@ const projects = (await getCollection('projects', ({ data }) => data.dashboard))
 );
 ---
 
-<BaseLayout title="Visualizations">
-  <PageIntro title="Visualizations">Dashboards in Tableau and Looker Studio, newest first.</PageIntro>
+<BaseLayout title="Dashboards">
+  <PageIntro title="Dashboards">Built in Tableau and Looker Studio, newest first.</PageIntro>
   <div class="container page-body">
     <CardGrid>
       {projects.map(({ id, data }) => (

@@ -1,7 +1,7 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary' | 'inverse' | 'soft';
+  variant?: 'primary' | 'secondary' | 'inverse';
   newTab?: boolean;
 }
 
@@ -57,18 +57,6 @@ const { href, variant = 'primary', newTab = false } = Astro.props;
   .inverse:hover {
     background: transparent;
     color: var(--color-on-accent);
-  }
-
-  /* For use on the dark page heading. */
-  .soft {
-    border-color: transparent;
-    background: rgb(255 255 255 / 14%);
-    color: #ffffff;
-  }
-
-  .soft:hover {
-    background: #ffffff;
-    color: #14235f;
   }
 
   /* Pressed. */
