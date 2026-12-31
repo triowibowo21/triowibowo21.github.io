@@ -14,6 +14,9 @@ dashboard:
     src: https://public.tableau.com/views/CylisticBikeShareTrips/cylisticbikesharetrips?:showVizHome=no&:embed=y&:device=desktop
     width: 1683
     height: 1757
+    phone:
+      src: https://public.tableau.com/views/CylisticBikeShareTrips/cylisticbikesharetrips?:showVizHome=no&:embed=y&:device=phone
+      height: 3927
 links:
   - label: Read on Medium
     href: https://triowibowo21.medium.com/cyclistic-bike-share-trips-c6e3e208ff1e

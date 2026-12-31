@@ -21,7 +21,14 @@ const projects = defineCollection({
           cover: image(),
           link: z.url(),
           // Without this, the page shows the cover image instead.
-          embed: z.object({ src: z.url(), width: z.number(), height: z.number() }).optional(),
+          embed: z
+            .object({
+              src: z.url(),
+              width: z.number(),
+              height: z.number(),
+              phone: z.object({ src: z.url(), height: z.number() }).optional(),
+            })
+            .optional(),
         })
         .optional(),
       links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),

@@ -5,14 +5,18 @@ interface Props {
   /** Original size of the dashboard, in pixels. */
   width: number;
   height: number;
+  /** Separate phone layout, if the dashboard has one. */
+  phone?: { src: string; height: number };
 }
 
-const { src, title, width, height } = Astro.props;
+const { src, title, width, height, phone } = Astro.props;
 ---
 
-<div class="viewport" data-width={width} data-height={height}>
+<div class="viewport" data-src={src} data-width={width} data-height={height} data-phone-src={phone?.src} data-phone-height={phone?.height}>
   <div class="canvas">
-    <iframe src={src} title={title} width={width} height={height} allowfullscreen></iframe>
+    {/* Looker Studio stays blank unless its address is in the HTML. The script
+        only sets it for dashboards that have a phone layout to choose from. */}
+    <iframe src={phone ? undefined : src} title={title} allowfullscreen></iframe>
   </div>
 </div>
 
@@ -24,11 +28,19 @@ const { src, title, width, height } = Astro.props;
   for (const viewport of document.querySelectorAll<HTMLElement>('.viewport')) {
     const canvas = viewport.querySelector<HTMLElement>('.canvas')!;
     const frame = viewport.querySelector('iframe')!;
-    const width = Number(viewport.dataset.width);
-    const height = Number(viewport.dataset.height);
+    const { src = '', phoneSrc } = viewport.dataset;
 
     new ResizeObserver(() => {
-      const scale = Math.max(smallest, Math.min(1, viewport.clientWidth / width));
+      const available = viewport.clientWidth;
+      const usePhone = phoneSrc !== undefined && available <= 500;
+      const width = usePhone ? available : Number(viewport.dataset.width);
+      const height = Number(usePhone ? viewport.dataset.phoneHeight : viewport.dataset.height);
+      const scale = Math.max(smallest, Math.min(1, available / width));
+      const wanted = usePhone ? phoneSrc : src;
+
+      if (phoneSrc && frame.getAttribute('src') !== wanted) frame.src = wanted;
+      frame.style.width = `${width}px`;
+      frame.style.height = `${height}px`;
       frame.style.transform = `scale(${scale})`;
       canvas.style.width = `${width * scale}px`;
       canvas.style.height = `${height * scale}px`;

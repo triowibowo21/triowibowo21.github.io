@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Button from '../../components/Button.astro';
 import DashboardEmbed from '../../components/DashboardEmbed.astro';
 import PageIntro from '../../components/PageIntro.astro';
 
@@ -17,7 +16,14 @@ const dashboard = project.data.dashboard!;
 ---
 
 <BaseLayout title={`${title} dashboard`} description={finding}>
-  <PageIntro title={title} back={{ label: 'Back to visualizations', href: '/visualizations/' }}>
+  <PageIntro
+    title={title}
+    actions={[
+      { label: 'All visualizations', href: '/visualizations/' },
+      { label: 'About this project', href: `/projects/${project.id}/` },
+      { label: `Open in ${dashboard.tool}`, href: dashboard.link, newTab: true },
+    ]}
+  >
     {finding}
   </PageIntro>
   <div class="page-body frame">
@@ -28,10 +34,6 @@ const dashboard = project.data.dashboard!;
         <Image src={dashboard.cover} alt={`Open the ${title} dashboard in ${dashboard.tool}`} widths={[800, 1600]} sizes="90vw" />
       </a>
     )}
-    <div class="actions">
-      <Button href={dashboard.link} newTab>Open in {dashboard.tool}</Button>
-      <Button href={`/projects/${project.id}/`} variant="secondary">About this project</Button>
-    </div>
   </div>
 </BaseLayout>
 
@@ -47,12 +49,5 @@ const dashboard = project.data.dashboard!;
     width: 100%;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
   }
 </style>

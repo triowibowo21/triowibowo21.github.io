@@ -10,6 +10,10 @@ dashboard:
   tool: Looker Studio
   cover: ./cover.png
   link: https://lookerstudio.google.com/reporting/a547c5ee-4146-425e-878c-2e8a5a30440d
+  embed:
+    src: https://datastudio.google.com/embed/reporting/a547c5ee-4146-425e-878c-2e8a5a30440d/page/p_sqhmiygved
+    width: 1200
+    height: 2860
 links:
   - label: Dataset
     href: https://docs.google.com/spreadsheets/d/1c1pXU2DKXR-VmAB5MVIi3lMSx4jIJKvDkwFQR9mxRM0/edit?gid=700201425#gid=700201425

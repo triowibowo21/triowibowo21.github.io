@@ -3,15 +3,22 @@ import Button from './Button.astro';
 
 interface Props {
   title: string;
-  back?: { label: string; href: string };
+  /** Buttons above the title. */
+  actions?: { label: string; href: string; newTab?: boolean }[];
 }
 
-const { title, back } = Astro.props;
+const { title, actions = [] } = Astro.props;
 ---
 
 <section>
   <div class="container">
-    {back && <p><Button href={back.href} variant="soft">{back.label}</Button></p>}
+    {actions.length > 0 && (
+      <div class="actions">
+        {actions.map(({ label, href, newTab }) => (
+          <Button href={href} variant="soft" newTab={newTab}>{label}</Button>
+        ))}
+      </div>
+    )}
     <h1>{title}</h1>
     <div class="text"><slot /></div>
   </div>
@@ -29,6 +36,12 @@ const { title, back } = Astro.props;
     gap: var(--space-2);
   }
 
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
   h1 {
     font-size: var(--text-xl);
     font-weight: 800;
@@ -37,5 +50,12 @@ const { title, back } = Astro.props;
   .text {
     max-width: 44rem;
     color: #d5dbf2;
+  }
+
+  @media (max-width: 30rem) {
+    .actions :global(.button) {
+      padding: 0.5rem 0.75rem;
+      font-size: var(--text-sm);
+    }
   }
 </style>
