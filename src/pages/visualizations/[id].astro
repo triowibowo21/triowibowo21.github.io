@@ -16,16 +16,7 @@ const dashboard = project.data.dashboard!;
 ---
 
 <BaseLayout title={`${title} dashboard`} description={finding}>
-  <PageIntro
-    title={title}
-    actions={[
-      { label: 'All visualizations', href: '/visualizations/' },
-      { label: 'About this project', href: `/projects/${project.id}/` },
-      { label: `Open in ${dashboard.tool}`, href: dashboard.link, newTab: true },
-    ]}
-  >
-    {finding}
-  </PageIntro>
+  <PageIntro title={title}>{finding}</PageIntro>
   <div class="page-body frame">
     {dashboard.embed ? (
       <DashboardEmbed {...dashboard.embed} title={`${title} dashboard in ${dashboard.tool}`} />

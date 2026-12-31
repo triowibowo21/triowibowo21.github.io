@@ -1,6 +1,6 @@
 # Trio Wibowo: portfolio
 
-Personal portfolio of a Data Analyst with Analytics Engineering experience, built with [Astro](https://astro.build).
+Personal portfolio of a Data Analyst, built with [Astro](https://astro.build).
 
 Live site: https://triowibowo21.github.io
 
@@ -19,7 +19,7 @@ Then open http://localhost:4321. The page updates by itself when you save a file
 
 | To change | Edit |
 |---|---|
-| Name, job title, intro, menu, social links, "Available for work" | `src/data/site.ts` |
+| Name, job title, areas of work (`focus`), intro, menu, social links, "Available for work" | `src/data/site.ts` |
 | Experience | `src/data/experience.ts` (newest job first) |
 | Skills | `src/data/skills.ts` |
 | Certifications and education | `src/data/credentials.ts` |

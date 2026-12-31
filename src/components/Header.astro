@@ -1,5 +1,5 @@
 ---
-import { navigation } from '../data/site';
+import { navigation, site } from '../data/site';
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) =>
@@ -7,11 +7,17 @@ const isCurrent = (href: string) =>
 ---
 
 <header>
-  <nav class="container" aria-label="Main">
-    {navigation.map(({ label, href }) => (
-      <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
-    ))}
-  </nav>
+  <div class="container">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="" width="32" height="32" />
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      {navigation.map(({ label, href }) => (
+        <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+  </div>
 </header>
 
 <style>
@@ -20,14 +26,35 @@ const isCurrent = (href: string) =>
     background: var(--color-header);
   }
 
-  nav {
+  .container {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
     padding-block: 0.75rem;
   }
 
-  a {
+  .brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-text);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .brand img {
+    display: block;
+  }
+
+  nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  nav a {
     padding: 0.5rem 0.9rem;
     border-radius: var(--radius);
     color: var(--color-muted);
@@ -36,29 +63,32 @@ const isCurrent = (href: string) =>
     transition: background-color 0.15s, color 0.15s;
   }
 
-  /* Home sits on the left, the other links on the right. */
-  a:first-child {
-    margin-right: auto;
-  }
-
-  a:hover {
+  nav a:hover {
     background: var(--color-highlight);
     color: var(--color-text);
   }
 
-  a[aria-current] {
+  nav a[aria-current] {
     background: var(--color-highlight);
     color: var(--color-accent);
   }
 
-  @media (max-width: 30rem) {
-    nav {
-      gap: 0;
+  /* Small screens: the menu gets its own row below the name. */
+  @media (max-width: 40rem) {
+    .container {
+      flex-direction: column;
+      align-items: stretch;
     }
 
-    a {
-      padding-inline: 0.4rem;
-      font-size: var(--text-sm);
+    nav {
+      justify-content: space-between;
+      gap: 0;
+      margin-inline: -0.35rem;
+    }
+
+    nav a {
+      padding-inline: 0.35rem;
+      font-size: min(var(--text-sm), 3.9vw);
     }
   }
 </style>
