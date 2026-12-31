@@ -1,0 +1,69 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  /** Original size of the dashboard, in pixels. */
+  width: number;
+  height: number;
+  /** Separate phone layout, if the dashboard has one. */
+  phone?: { src: string; height: number };
+}
+
+const { src, title, width, height, phone } = Astro.props;
+---
+
+<div class="viewport" data-src={src} data-width={width} data-height={height} data-phone-src={phone?.src} data-phone-height={phone?.height}>
+  <div class="canvas">
+    {/* Looker Studio stays blank unless its address is in the HTML. The script
+        only sets it for dashboards that have a phone layout to choose from. */}
+    <iframe src={phone ? undefined : src} title={title} allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+  // Shrinks a fixed-size dashboard to the page. Below 45% it would be
+  // unreadable, so small screens scroll sideways instead.
+  const smallest = 0.45;
+
+  for (const viewport of document.querySelectorAll<HTMLElement>('.viewport')) {
+    const canvas = viewport.querySelector<HTMLElement>('.canvas')!;
+    const frame = viewport.querySelector('iframe')!;
+    const { src = '', phoneSrc } = viewport.dataset;
+
+    new ResizeObserver(() => {
+      const available = viewport.clientWidth;
+      const usePhone = phoneSrc !== undefined && available <= 500;
+      const width = usePhone ? available : Number(viewport.dataset.width);
+      const height = Number(usePhone ? viewport.dataset.phoneHeight : viewport.dataset.height);
+      const scale = Math.max(smallest, Math.min(1, available / width));
+      const wanted = usePhone ? phoneSrc : src;
+
+      if (phoneSrc && frame.getAttribute('src') !== wanted) frame.src = wanted;
+      frame.style.width = `${width}px`;
+      frame.style.height = `${height}px`;
+      frame.style.transform = `scale(${scale})`;
+      canvas.style.width = `${width * scale}px`;
+      canvas.style.height = `${height * scale}px`;
+    }).observe(viewport);
+  }
+</script>
+
+<style>
+  .viewport {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #ffffff;
+  }
+
+  .canvas {
+    overflow: hidden;
+    margin-inline: auto;
+  }
+
+  iframe {
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'inverse' | 'soft';
+  newTab?: boolean;
+}
+
+const { href, variant = 'primary', newTab = false } = Astro.props;
+---
+
+<a
+  class:list={['button', variant]}
+  href={href}
+  target={newTab ? '_blank' : undefined}
+  rel={newTab ? 'noopener' : undefined}
+>
+  <slot />
+</a>
+
+<style>
+  .button {
+    display: inline-block;
+    padding: 0.7rem 1.35rem;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+  }
+
+  .primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .primary:hover {
+    border-color: var(--color-accent-strong);
+    background: var(--color-accent-strong);
+  }
+
+  .secondary {
+    color: var(--color-accent);
+  }
+
+  .secondary:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* For use on the accent-coloured contact section. */
+  .inverse {
+    border-color: var(--color-on-accent);
+    background: var(--color-on-accent);
+    color: var(--color-accent);
+  }
+
+  .inverse:hover {
+    background: transparent;
+    color: var(--color-on-accent);
+  }
+
+  /* For use on the dark page heading. */
+  .soft {
+    border-color: transparent;
+    background: rgb(255 255 255 / 14%);
+    color: #ffffff;
+  }
+
+  .soft:hover {
+    background: #ffffff;
+    color: #14235f;
+  }
+
+  /* Pressed. */
+  .button:active {
+    transform: scale(0.97);
+  }
+</style>

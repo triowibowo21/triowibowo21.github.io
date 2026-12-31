@@ -1,0 +1,36 @@
+/* Design tokens: change a colour, font or spacing here and the whole site follows. */
+:root {
+  color-scheme: light dark;
+
+  /* light-dark(light mode, dark mode) */
+  --color-bg: light-dark(#ffffff, #0f1115);
+  --color-surface: light-dark(#f2f3f5, #1a1d24);
+  --color-text: light-dark(#14161a, #f1f2f4);
+  --color-muted: light-dark(#565c66, #a4abb7);
+  --color-border: light-dark(#dcdfe4, #2d323c);
+  --color-accent: light-dark(#1d3fe0, #8fa5ff);
+  --color-on-accent: light-dark(#ffffff, #0f1115);
+  --color-accent-strong: light-dark(#142a9c, #b9c6ff);
+  --color-header: light-dark(#ffffff, #0f1115);
+  --color-band: light-dark(#14235f, #1b2550);
+  --color-highlight: light-dark(rgb(29 63 224 / 10%), rgb(143 165 255 / 16%));
+  --color-shadow: light-dark(rgb(20 22 26 / 16%), rgb(0 0 0 / 60%));
+  --color-success: light-dark(#14804a, #4fd08b);
+
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --text-hero: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  --content-width: 70rem;
+  --radius: 0.5rem;
+}

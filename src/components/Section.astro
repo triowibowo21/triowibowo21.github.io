@@ -1,0 +1,40 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  id?: string;
+  link?: { label: string; href: string };
+  tinted?: boolean;
+}
+
+const { title, id, link, tinted = false } = Astro.props;
+---
+
+<section id={id} class:list={{ tinted }}>
+  <div class="container">
+    <h2>{title}</h2>
+    <slot />
+    {link && <p class="more"><Button href={link.href}>{link.label}</Button></p>}
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: var(--space-5);
+  }
+
+  .tinted {
+    background: var(--color-surface);
+  }
+
+  h2 {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-xl);
+    font-weight: 800;
+  }
+
+  .more {
+    margin-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCards from '../../components/ProjectCards.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Projects">
+  <PageIntro title="Projects">Analysis, machine learning and dashboards, newest first.</PageIntro>
+  <div class="container page-body"><ProjectCards projects={projects} /></div>
+</BaseLayout>
